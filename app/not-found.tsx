@@ -12,13 +12,13 @@ export default function NotFound() {
         <h1 className="mt-3 text-[2.25rem] sm:text-5xl">This page does not exist</h1>
         <p className="mt-5 text-lg">The link may be old, or the address may have a typing mistake.</p>
         <div className="mt-8 flex gap-6">
-          <Link href="/" className="link">
+          <Link href="/" className="link inline-flex min-h-11 items-center">
             Home
           </Link>
-          <Link href="/courses" className="link">
+          <Link href="/courses" className="link inline-flex min-h-11 items-center">
             Courses
           </Link>
-          <Link href="/contact" className="link">
+          <Link href="/contact" className="link inline-flex min-h-11 items-center">
             Contact
           </Link>
         </div>

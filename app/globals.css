@@ -219,14 +219,14 @@
 body:has([data-mobile-demo-bar]) [data-whatsapp-fab] {
   bottom: 5.5rem;
 }
-body:has([data-mobile-demo-bar]) > footer {
+body:has([data-mobile-demo-bar]) footer {
   padding-bottom: 5rem;
 }
 @media (min-width: 64rem) {
   body:has([data-mobile-demo-bar]) [data-whatsapp-fab] {
     bottom: 1.5rem;
   }
-  body:has([data-mobile-demo-bar]) > footer {
+  body:has([data-mobile-demo-bar]) footer {
     padding-bottom: 0;
   }
 }

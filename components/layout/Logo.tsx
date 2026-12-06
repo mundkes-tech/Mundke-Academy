@@ -15,10 +15,11 @@ function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ dark = false, className }: { dark?: boolean; className?: string }) {
   return (
-    <Link href="/" className={cn("inline-flex min-h-11 items-center gap-3", className)} aria-label={`${institute.name} ${institute.tagline}, home`}>
+    <Link href="/" className={cn("inline-flex min-h-11 items-center gap-3", className)}>
       <LogoMark className="size-8 shrink-0" />
       <span className="leading-tight">
-        <span className={cn("block font-serif text-base font-medium sm:text-lg", dark ? "text-paper" : "text-ink")}>{institute.name}</span>
+        {/* The visible name is the link's accessible name; the space keeps the two lines apart for screen readers. */}
+        <span className={cn("block font-serif text-base font-medium sm:text-lg", dark ? "text-paper" : "text-ink")}>{institute.name}</span>{" "}
         <span className={cn("block text-xs", dark ? "text-paper/70" : "text-muted")}>{institute.tagline}</span>
       </span>
     </Link>

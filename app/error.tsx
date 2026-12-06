@@ -15,7 +15,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
           <button type="button" onClick={() => reset()} className={buttonClasses()}>
             Try again
           </button>
-          <Link href="/" className="link">
+          <Link href="/" className="link inline-flex min-h-11 items-center">
             Home
           </Link>
         </div>

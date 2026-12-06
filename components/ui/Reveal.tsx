@@ -4,9 +4,11 @@ import { useEffect, useRef } from "react";
 
 /**
  * Gentle fade and rise when content scrolls into view (once).
- * Server HTML is fully visible; after hydration, only blocks still below the fold
- * are hidden and then revealed, so there is no flash and nothing is lost without JavaScript.
- * With prefers-reduced-motion the CSS in globals.css keeps everything static.
+ * Server HTML is fully visible. After hydration the observer's first report says
+ * whether the block is already on screen: if it is, nothing changes; if it is
+ * below the fold, it is hidden and revealed when scrolled to. No layout is
+ * forced during hydration, there is no flash, and nothing is lost without JavaScript.
+ * With prefers-reduced-motion the component does nothing (see also globals.css).
  */
 export function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -15,16 +17,26 @@ export function Reveal({ children, className, delay = 0 }: { children: React.Rea
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
 
-    el.dataset.reveal = "hidden";
+    let first = true;
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (first) {
+          first = false;
+          // Above the fold or already passed: leave it as rendered.
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            observer.disconnect();
+            return;
+          }
+          el.dataset.reveal = "hidden";
+          return;
+        }
         if (!entry.isIntersecting) return;
         el.dataset.reveal = "shown";
         observer.disconnect();
       },
-      { rootMargin: "0px 0px -60px 0px" },
+      // No margin: a block hidden on the first report is entirely below the viewport, so nothing visible disappears.
+      { threshold: 0 },
     );
     observer.observe(el);
     return () => observer.disconnect();
