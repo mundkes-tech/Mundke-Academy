@@ -20,9 +20,21 @@
 # production
 /build
 
-# misc
+# misc and OS files
 .DS_Store
+Thumbs.db
+desktop.ini
 *.pem
+
+# logs
+*.log
+logs/
+
+# screenshots and audit reports (keep them outside the repo)
+screenshots/
+screens/
+lighthouse/
+*.lighthouse.html
 
 # debug
 npm-debug.log*
@@ -30,8 +42,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (only the example is committed)
 .env*
+!.env.example
 
 # vercel
 .vercel

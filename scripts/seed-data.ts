@@ -1,0 +1,298 @@
+/**
+ * Demo content for courses and FAQs only. No invented fees, results, ratings,
+ * seat counts or people. Faculty, toppers and testimonials are intentionally not
+ * seeded: those sections stay hidden until the institute adds real records.
+ */
+import type { BatchTiming, Course, Faq } from "@/lib/types";
+
+type Seed<T> = Omit<T, "id">;
+
+const CONFIRMED = "Timings confirmed at admission";
+
+const schoolBatches: BatchTiming[] = [
+  { label: "Evening batch", days: "Weekdays", time: CONFIRMED },
+  { label: "Weekend batch", days: "Saturday and Sunday", time: CONFIRMED },
+];
+
+const entranceBatches: BatchTiming[] = [
+  { label: "Evening batch", days: "Weekdays", time: CONFIRMED },
+  { label: "Weekend batch", days: "Saturday and Sunday", time: CONFIRMED },
+];
+
+const included = ["Regular classes", "Weekly tests", "Doubt sessions", "Updates for parents"];
+
+export const courses: Seed<Course>[] = [
+  {
+    slug: "classes-8-9-gseb-cbse",
+    title: "Classes 8 and 9",
+    category: "School",
+    grade: "Class 8 and 9",
+    classLevels: ["8", "9"],
+    board: "GSEB and CBSE",
+    subjects: ["Mathematics", "Science", "English"],
+    shortDescription: "School syllabus in Mathematics, Science and English, taught in step with the school year.",
+    description:
+      "Classes follow the GSEB or CBSE syllabus chapter by chapter. Each topic is explained, practised in class and tested at the end of the week. The aim is a clear understanding of the basics before class 10.",
+    syllabus: [
+      { title: "Mathematics", topics: ["Number systems", "Algebraic expressions and identities", "Linear equations", "Geometry: lines, angles and triangles", "Mensuration", "Data handling"] },
+      { title: "Science", topics: ["Matter and its nature", "Atoms and molecules", "Motion, force and laws of motion", "Sound and light", "Cell and tissues", "Natural resources"] },
+      { title: "English", topics: ["Reading comprehension", "Grammar", "Writing: letters, notices and paragraphs"] },
+    ],
+    duration: "One academic year",
+    batchTimings: schoolBatches,
+    mode: "Offline",
+    fee: null,
+    features: included,
+    isFeatured: true,
+    order: 1,
+  },
+  {
+    slug: "class-10-gseb-cbse",
+    title: "Class 10",
+    category: "School",
+    grade: "Class 10",
+    classLevels: ["10"],
+    board: "GSEB and CBSE",
+    subjects: ["Mathematics", "Science", "English"],
+    shortDescription: "Board exam preparation in Mathematics, Science and English, with separate GSEB and CBSE batches.",
+    description:
+      "The class 10 syllabus is completed early enough to leave time for revision and practice papers in the board exam format. GSEB and CBSE students are taught in separate batches because the papers differ.",
+    syllabus: [
+      { title: "Mathematics", topics: ["Real numbers and polynomials", "Linear equations in two variables", "Quadratic equations", "Arithmetic progressions", "Triangles and circles", "Coordinate geometry", "Trigonometry", "Statistics and probability"] },
+      { title: "Science", topics: ["Chemical reactions", "Acids, bases and salts", "Metals and non-metals", "Carbon compounds", "Life processes", "Heredity", "Light", "Electricity and magnetism"] },
+      { title: "English", topics: ["Reading", "Grammar", "Writing", "Prescribed textbook chapters"] },
+      { title: "Board exam practice", topics: ["Previous years' question papers", "Practice papers in the board format", "Answer writing and time management"] },
+    ],
+    duration: "One academic year",
+    batchTimings: schoolBatches,
+    mode: "Offline",
+    fee: null,
+    features: [...included, "Board-format practice papers"],
+    isFeatured: true,
+    order: 2,
+  },
+  {
+    slug: "classes-11-12-science-gseb-cbse",
+    title: "Classes 11 and 12 Science",
+    category: "School",
+    grade: "Class 11 and 12",
+    classLevels: ["11", "12"],
+    board: "GSEB and CBSE",
+    subjects: ["Physics", "Chemistry", "Mathematics", "Biology"],
+    shortDescription: "Physics, Chemistry, Mathematics and Biology for the GSEB and CBSE board exams.",
+    description:
+      "For Science students who want steady support with the board syllabus. Students choose the PCM or PCB group. Classes cover theory, numericals and the practical-based questions that appear in the board papers.",
+    syllabus: [
+      { title: "Physics", topics: ["Units and measurement", "Motion and laws of motion", "Work, energy and power", "Thermodynamics", "Electrostatics", "Current electricity", "Magnetism", "Optics", "Modern physics"] },
+      { title: "Chemistry", topics: ["Basic concepts of chemistry", "Atomic structure", "Chemical bonding", "Equilibrium", "Organic chemistry basics", "Solutions", "Electrochemistry", "Coordination compounds"] },
+      { title: "Mathematics (PCM)", topics: ["Sets, relations and functions", "Trigonometry", "Calculus", "Matrices and determinants", "Vectors and 3D geometry", "Probability"] },
+      { title: "Biology (PCB)", topics: ["Diversity of living organisms", "Plant physiology", "Human physiology", "Reproduction", "Genetics", "Biotechnology", "Ecology"] },
+    ],
+    duration: "Two academic years, or one year for class 12 only",
+    batchTimings: schoolBatches,
+    mode: "Offline",
+    fee: null,
+    features: included,
+    isFeatured: true,
+    order: 3,
+  },
+  {
+    slug: "jee-main-foundation",
+    title: "JEE Main Foundation",
+    category: "JEE",
+    grade: "Class 9 and 10",
+    classLevels: ["9", "10"],
+    board: "GSEB and CBSE",
+    subjects: ["Physics", "Chemistry", "Mathematics"],
+    shortDescription: "An early start on JEE-style problem solving alongside the class 9 and 10 syllabus.",
+    description:
+      "For students in classes 9 and 10 who are thinking about engineering. The course covers the school syllabus in more depth and adds problems that need more than one step, so the move to JEE preparation in class 11 is easier.",
+    syllabus: [
+      { title: "Mathematics", topics: ["Number systems and algebra", "Linear and quadratic equations", "Geometry and coordinate geometry", "Trigonometry basics", "Logical reasoning"] },
+      { title: "Physics", topics: ["Motion and graphs", "Force and laws of motion", "Work and energy", "Electricity", "Light"] },
+      { title: "Chemistry", topics: ["Atomic structure", "Mole concept basics", "Chemical reactions", "Periodic classification"] },
+    ],
+    duration: "One or two academic years",
+    batchTimings: [{ label: "Weekend batch", days: "Saturday and Sunday", time: CONFIRMED }],
+    mode: "Offline",
+    fee: null,
+    features: included,
+    isFeatured: false,
+    order: 4,
+  },
+  {
+    slug: "jee-main-two-year",
+    title: "JEE Main Two-Year Programme",
+    category: "JEE",
+    grade: "Class 11 and 12",
+    classLevels: ["11", "12"],
+    board: "GSEB and CBSE",
+    subjects: ["Physics", "Chemistry", "Mathematics"],
+    shortDescription: "Physics, Chemistry and Mathematics for JEE Main, planned alongside the class 11 and 12 board syllabus.",
+    description:
+      "A two-year course for JEE Main that also covers the board syllabus, so students do not have to prepare for two different exams separately. Each chapter moves from concepts to JEE-level problems, with regular tests in the JEE Main format.",
+    syllabus: [
+      { title: "Physics", topics: ["Kinematics", "Laws of motion", "Work, energy and rotation", "Gravitation and oscillations", "Thermodynamics", "Electrostatics and current electricity", "Magnetism and electromagnetic induction", "Optics", "Modern physics"] },
+      { title: "Chemistry", topics: ["Mole concept", "Atomic structure and bonding", "Thermodynamics and equilibrium", "Redox and electrochemistry", "Organic reaction mechanisms", "Hydrocarbons and their derivatives", "Coordination compounds", "p-block elements"] },
+      { title: "Mathematics", topics: ["Quadratic equations and sequences", "Complex numbers", "Permutations and binomial theorem", "Coordinate geometry", "Limits and differentiation", "Integration and differential equations", "Vectors and 3D geometry", "Probability"] },
+      { title: "Tests", topics: ["Chapter tests", "Mock tests in the JEE Main format"] },
+    ],
+    duration: "Two academic years",
+    batchTimings: entranceBatches,
+    mode: "Offline",
+    fee: null,
+    features: [...included, "Mock tests in the JEE Main format"],
+    isFeatured: true,
+    order: 5,
+  },
+  {
+    slug: "neet-foundation",
+    title: "NEET Foundation",
+    category: "NEET",
+    grade: "Class 9 and 10",
+    classLevels: ["9", "10"],
+    board: "GSEB and CBSE",
+    subjects: ["Biology", "Chemistry", "Physics"],
+    shortDescription: "Biology, Chemistry and Physics in more depth for class 9 and 10 students interested in medicine.",
+    description:
+      "For students in classes 9 and 10 who are considering NEET. The course strengthens the science syllabus, builds the habit of reading NCERT closely and introduces multiple-choice practice.",
+    syllabus: [
+      { title: "Biology", topics: ["Cell and tissues", "Diversity in living organisms", "Life processes", "Heredity and evolution"] },
+      { title: "Chemistry", topics: ["Matter and atoms", "Chemical reactions", "Acids, bases and salts", "Carbon compounds"] },
+      { title: "Physics", topics: ["Motion and force", "Work and energy", "Electricity", "Light"] },
+    ],
+    duration: "One or two academic years",
+    batchTimings: [{ label: "Weekend batch", days: "Saturday and Sunday", time: CONFIRMED }],
+    mode: "Offline",
+    fee: null,
+    features: included,
+    isFeatured: false,
+    order: 6,
+  },
+  {
+    slug: "neet-two-year",
+    title: "NEET Two-Year Programme",
+    category: "NEET",
+    grade: "Class 11 and 12",
+    classLevels: ["11", "12"],
+    board: "GSEB and CBSE",
+    subjects: ["Biology", "Chemistry", "Physics"],
+    shortDescription: "Biology, Chemistry and Physics for NEET-UG, based on the NCERT syllabus, with board preparation included.",
+    description:
+      "A two-year course for NEET-UG that follows the NCERT textbooks closely, since most questions come from them. Biology is read line by line, Physics problems are practised from the basics, and regular multiple-choice tests build speed and accuracy.",
+    syllabus: [
+      { title: "Biology", topics: ["Diversity of living organisms", "Structural organisation", "Cell biology", "Plant physiology", "Human physiology", "Reproduction", "Genetics and evolution", "Biotechnology", "Ecology"] },
+      { title: "Chemistry", topics: ["Basic concepts and mole", "Atomic structure and bonding", "Thermodynamics and equilibrium", "Organic chemistry", "Coordination compounds", "Biomolecules"] },
+      { title: "Physics", topics: ["Mechanics", "Thermodynamics", "Oscillations and waves", "Electrostatics and current electricity", "Magnetism", "Optics", "Modern physics"] },
+      { title: "Tests", topics: ["Chapter-wise multiple-choice tests", "Mock tests in the NEET format"] },
+    ],
+    duration: "Two academic years",
+    batchTimings: entranceBatches,
+    mode: "Offline",
+    fee: null,
+    features: [...included, "Mock tests in the NEET format"],
+    isFeatured: true,
+    order: 7,
+  },
+  {
+    slug: "gujcet-preparation",
+    title: "GUJCET Preparation",
+    category: "GUJCET",
+    grade: "Class 12",
+    classLevels: ["12"],
+    board: "GSEB and CBSE",
+    subjects: ["Physics", "Chemistry", "Mathematics", "Biology"],
+    shortDescription: "Multiple-choice practice for the Gujarat Common Entrance Test, alongside class 12 board preparation.",
+    description:
+      "GUJCET is based on the class 12 syllabus, so this course runs alongside board preparation. It focuses on the multiple-choice format: chapter-wise question practice, timed tests and revision of the topics that come up often.",
+    syllabus: [
+      { title: "Physics", topics: ["Electrostatics", "Current electricity", "Magnetism and electromagnetic induction", "Optics", "Dual nature and atoms", "Semiconductors"] },
+      { title: "Chemistry", topics: ["Solutions and electrochemistry", "Chemical kinetics", "d- and f-block elements", "Coordination compounds", "Organic compounds", "Biomolecules"] },
+      { title: "Mathematics (Group A)", topics: ["Relations and functions", "Matrices and determinants", "Calculus", "Vectors and 3D geometry", "Linear programming", "Probability"] },
+      { title: "Biology (Group B)", topics: ["Reproduction", "Genetics and evolution", "Biology and human welfare", "Biotechnology", "Ecology"] },
+      { title: "Tests", topics: ["Chapter-wise multiple-choice practice", "Timed tests in the GUJCET format"] },
+    ],
+    duration: "Class 12 academic year",
+    batchTimings: entranceBatches,
+    mode: "Offline",
+    fee: null,
+    features: [...included, "Timed tests in the GUJCET format"],
+    isFeatured: true,
+    order: 8,
+  },
+  {
+    slug: "olympiad-foundation",
+    title: "Olympiad Foundation",
+    category: "Foundation",
+    grade: "Class 8 to 10",
+    classLevels: ["8", "9", "10"],
+    board: "GSEB and CBSE",
+    subjects: ["Mathematics", "Science"],
+    shortDescription: "Problem solving in Mathematics and Science for students who enjoy a challenge or plan to take Olympiad exams.",
+    description:
+      "A weekend course that goes beyond the school textbook. Students work on reasoning problems, puzzles and Olympiad-style questions in Mathematics and Science, and learn to explain how they reached an answer.",
+    syllabus: [
+      { title: "Mathematics", topics: ["Number theory basics", "Algebra problems", "Geometry problems", "Counting and probability"] },
+      { title: "Science", topics: ["Applied physics questions", "Chemistry in daily life", "Biology reasoning questions"] },
+      { title: "Reasoning", topics: ["Patterns and series", "Puzzles", "Logical reasoning"] },
+    ],
+    duration: "One academic year",
+    batchTimings: [{ label: "Weekend batch", days: "Saturday or Sunday", time: CONFIRMED }],
+    mode: "Offline",
+    fee: null,
+    features: ["Weekly problem sets", "Practice papers", "Doubt sessions"],
+    isFeatured: false,
+    order: 9,
+  },
+];
+
+export const faqs: Seed<Faq>[] = [
+  {
+    category: "Enquiries and demo classes",
+    order: 1,
+    question: "How do I enquire about a course?",
+    answer: "Fill in the enquiry form on this website, or call or message us. Tell us the student's class, board and the course you are interested in, and we will call you back.",
+  },
+  {
+    category: "Enquiries and demo classes",
+    order: 2,
+    question: "What is a demo class?",
+    answer: "A demo class is a regular class that the student attends with a batch before joining. It is free. It lets the student see how the subject is taught and lets you ask questions before deciding.",
+  },
+  {
+    category: "Enquiries and demo classes",
+    order: 3,
+    question: "What should the student bring to a demo class?",
+    answer: "A notebook, a pen and, if possible, the school textbook for the subject. If there is a topic the student is finding difficult, bring that too.",
+  },
+  {
+    category: "Courses and batches",
+    order: 1,
+    question: "Which boards and exams do you cover?",
+    answer: "We teach classes 8 to 12 for GSEB (Gujarat Board) and CBSE. For entrance exams we prepare students for JEE Main, NEET-UG and GUJCET, and we run a foundation course for Olympiad-style problem solving.",
+  },
+  {
+    category: "Courses and batches",
+    order: 2,
+    question: "What are the batch timings?",
+    answer: "Most courses have an evening batch on weekdays and a weekend batch. Exact timings depend on the course and the student's school hours, and are confirmed at admission.",
+  },
+  {
+    category: "Fees",
+    order: 1,
+    question: "How are fees paid? Can they be paid in instalments?",
+    answer: "Fee details, including any option to pay in instalments, are shared at admission once the course and batch are decided.",
+  },
+  {
+    category: "Parents",
+    order: 1,
+    question: "How is progress shared with parents?",
+    answer: "Attendance and weekly test marks are shared with parents. If something needs attention, we call you, and you can ask for a meeting with the teacher at any time.",
+  },
+  {
+    category: "Parents",
+    order: 2,
+    question: "How can I contact you?",
+    answer: "Use the enquiry form on this website, or call or message us using the details on the contact page. Visits are by appointment, so please call before coming.",
+  },
+];
